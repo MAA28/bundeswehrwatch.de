@@ -1,4 +1,5 @@
 import {MongoClient} from 'mongodb';
+import { env } from '$env/dynamic/private';
 
 export const client = new MongoClient("mongodb+srv://ma28:550eZZWHr9t68L@cluster0.te4ubvi.mongodb.net/");
 

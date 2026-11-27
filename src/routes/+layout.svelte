@@ -1,15 +1,40 @@
 <script lang="ts">
     import './layout.css';
-    import favicon from '#lib/assets/favicon.svg';
+    import Logo from "#lib/assets/Logo.png"
+    import Banner from "#lib/assets/Banner.png"
     import type {LayoutProps} from './$types';
     import Navbar from "#lib/components/navbar.svelte";
 
-    let {children}: LayoutProps = $props();
+    let {children, data}: LayoutProps = $props();
 </script>
 
 <svelte:head>
-    <link rel="icon" href={favicon}/>
-    <title>bundeswehrwatch.de | 🪖🔎</title>
+    <!-- Primary Meta Tags -->
+    <title>bundeswehrwatch.de |  🪖🔎</title>
+    <meta name="title" content="bundeswehrwatch.de |  🪖🔎" />
+    <meta name="description" content="Heute hat die Bundeswehr {data.eventCount} Veranstaltungen! Lies mehr darüber auf der bundeswehrwatch.de" />
+    <link rel="canonical" href="https://bundeswehrwatch.de/" />
+
+    <!-- Favicon -->
+    <link rel="icon" href="{Logo}" />
+    <link rel="apple-touch-icon" href="{Logo}" />
+
+    <!-- Open Graph / Facebook / LinkedIn -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://bundeswehrwatch.de/" />
+    <meta property="og:title" content="bundeswehrwatch.de |  🪖🔎" />
+    <meta property="og:description" content="Heute hat die Bundeswehr {data.eventCount} Veranstaltungen! Lies mehr darüber auf der bundeswehrwatch.de" />
+    <meta property="og:image" content="{Banner}" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:site_name" content="Bundeswehrwatch" />
+
+    <!-- X (Twitter) -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://bundeswehrwatch.de/" />
+    <meta name="twitter:title" content="bundeswehrwatch.de |  🪖🔎" />
+    <meta name="twitter:description" content="Heute hat die Bundeswehr {data.eventCount} Veranstaltungen! Lies mehr darüber auf der bundeswehrwatch.de" />
+    <meta name="twitter:image" content="{Banner}" />
 </svelte:head>
 
 <div class="min-h-[100vh] flex flex-col">
@@ -20,9 +45,9 @@
         <span class="sm:text-3xl left-10 relative">heute voraussichtlich?</span>
     </h1>
     <p class="text-xs text-text-muted flex gap-1 items-center not-sm:flex-col">
-        <a href="bundeswehrwatch.de" class="font-sans font-extrabold">bundeswehrwatch.de</a>
+        <a href="https://bundeswehrwatch.de" class="font-sans font-extrabold">bundeswehrwatch.de</a>
         <span class="italic"> sponsered by </span>
-        <a href="schulstreikgegenwehrpflicht.de" class="font-sans font-extrabold">SCHULSTREIK GEGEN WEHRPFLICHT</a>
+        <a href="https://www.schulstreikgegenwehrpflicht.de" class="font-sans font-extrabold">SCHULSTREIK GEGEN WEHRPFLICHT</a>
     </p>
     <Navbar/>
 </header>

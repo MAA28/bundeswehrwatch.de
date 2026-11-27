@@ -46,7 +46,7 @@
 </script>
 
 <div class="flex flex-col gap-3">
-    <section class="bg-surface rounded shadow p-3 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+    <section class="bg-surface rounded shadow p-3 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         <!-- Region -->
         <fieldset class="flex flex-col gap-2 min-w-0">
             <legend class="text-xs font-semibold mb-1">Region</legend>
@@ -146,7 +146,7 @@
         </label>
 
         <!-- Art der Veranstaltung -->
-        <fieldset class="flex flex-col gap-1 min-w-0">
+        <fieldset class="flex flex-col gap-1 min-w-0 lg:col-span-3">
             <legend class="text-xs font-semibold mb-1">Art der Veranstaltung</legend>
             <ul class="flex flex-wrap gap-1">
                 {#each data.options.types as type (type)}
