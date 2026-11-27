@@ -1,7 +1,6 @@
 <script lang="ts">
     import Map from "#lib/components/Map.svelte";
     import EventsPerDayChart from "#lib/components/EventsPerDayChart.svelte";
-    import Navbar from "#lib/components/navbar.svelte";
 
     export const {data} = $props();
 </script>

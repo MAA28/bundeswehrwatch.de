@@ -10,7 +10,7 @@
    xml:space="preserve"
    inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
    sodipodi:docname="Banner.svg"
-   inkscape:export-filename="Logo.png"
+   inkscape:export-filename="/home/ma28/Documents/Repos/bundeswehrwatch.de/static/Banner.png"
    inkscape:export-xdpi="96"
    inkscape:export-ydpi="96"
    xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
@@ -27,15 +27,15 @@
      inkscape:pagecheckerboard="0"
      inkscape:deskcolor="#d1d1d1"
      inkscape:document-units="mm"
-     inkscape:zoom="0.33050645"
-     inkscape:cx="325.2584"
-     inkscape:cy="508.3108"
+     inkscape:zoom="1.8696268"
+     inkscape:cx="629.80482"
+     inkscape:cy="424.68368"
      inkscape:window-width="1920"
      inkscape:window-height="1011"
      inkscape:window-x="0"
      inkscape:window-y="0"
      inkscape:window-maximized="1"
-     inkscape:current-layer="layer1" /><defs
+     inkscape:current-layer="g7" /><defs
      id="defs1"><rect
        x="208.77051"
        y="78.667148"
@@ -83,7 +83,7 @@
            xml:space="preserve"
            transform="matrix(0.4262563,0,0,0.4262563,-16.606426,44.909821)"
            id="text5"
-           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:32px;line-height:0.8;font-family:'Open Sauce Sans';-inkscape-font-specification:'Open Sauce Sans, @wght=800';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;font-variation-settings:'wght' 800;letter-spacing:-0.76px;word-spacing:0.74px;writing-mode:lr-tb;direction:ltr;white-space:pre;shape-inside:url(#rect5);fill:#db4a2b;fill-opacity:0.996078;stroke:none;stroke-width:61.0998;stroke-linecap:round;stroke-dasharray:none;stroke-opacity:1"><tspan
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:32px;line-height:0.8;font-family:'Open Sauce Sans';-inkscape-font-specification:'Open Sauce Sans, @wght=800';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;font-variation-settings:'wght' 800;letter-spacing:-0.76px;word-spacing:0.74px;writing-mode:lr-tb;direction:ltr;white-space:pre;shape-inside:url(#rect5);display:inline;fill:#db4a2b;fill-opacity:0.996078;stroke:none;stroke-width:61.0998;stroke-linecap:round;stroke-dasharray:none;stroke-opacity:1"><tspan
              x="208.76953"
              y="101.33701"
              id="tspan5"><tspan
@@ -110,17 +110,17 @@
                dx="0 0 0 0 0 -0.74000216 0.74000335"
                id="tspan8">heute voraussichtlich?</tspan></tspan></text></g><text
          xml:space="preserve"
-         transform="matrix(0.16033074,0,0,0.16033074,76.668087,116.06971)"
+         transform="matrix(0.16033074,0,0,0.16033074,74.726806,116.06971)"
          id="text5-7-6-1"
-         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:40px;line-height:0.8;font-family:'Open Sauce Sans';-inkscape-font-specification:'Open Sauce Sans, @wght=800';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;font-variation-settings:'wght' 800;letter-spacing:-0.76px;word-spacing:0.74px;writing-mode:lr-tb;direction:ltr;white-space:pre;shape-inside:url(#rect5-4-4-1);display:inline;fill:#000000;fill-opacity:0.996078;stroke:none;stroke-width:61.0998;stroke-linecap:round;stroke-dasharray:none;stroke-opacity:1"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:40px;line-height:0.8;font-family:'Open Sauce Sans';-inkscape-font-specification:'Open Sauce Sans, @wght=533';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;font-variation-settings:'wght' 533;letter-spacing:-0.76px;word-spacing:0.74px;writing-mode:lr-tb;direction:ltr;white-space:pre;shape-inside:url(#rect5-4-4-1);display:inline;fill:#000000;fill-opacity:0.996078;stroke:none;stroke-width:61.0998;stroke-linecap:round;stroke-dasharray:none;stroke-opacity:1"
          inkscape:transform-center-x="1.6978739"
          inkscape:transform-center-y="-0.9702095"><tspan
            x="208.76953"
            y="107.00427"
            id="tspan12"><tspan
-             dx="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.73999453 0.74001098 -0.73999453"
+             dx="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.73999453 0.73999572 -0.74000978"
              id="tspan10">bundeswehrwatch.de |  </tspan><tspan
-             dx="0.74001098"
+             dx="0.74002624"
              id="tspan11">🪖🔎</tspan></tspan></text><rect
          style="font-variation-settings:'wght' 800;fill:#151515;fill-opacity:0.835046;stroke:none;stroke-width:16.166;stroke-linecap:round;stroke-dasharray:none;stroke-opacity:1"
          id="rect7"

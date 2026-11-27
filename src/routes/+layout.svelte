@@ -4,15 +4,21 @@
     import Banner from "#lib/assets/Banner.png"
     import type {LayoutProps} from './$types';
     import Navbar from "#lib/components/navbar.svelte";
+    import {onMount} from "svelte";
+    import {injectAnalytics} from "@vercel/analytics/sveltekit";
+    import {dev} from "$app/env";
 
     let {children, data}: LayoutProps = $props();
+
+    onMount(() =>
+    injectAnalytics({ mode: dev ? 'development' : 'production'}));
 </script>
 
 <svelte:head>
     <!-- Primary Meta Tags -->
     <title>bundeswehrwatch.de |  🪖🔎</title>
     <meta name="title" content="bundeswehrwatch.de |  🪖🔎" />
-    <meta name="description" content="Heute hat die Bundeswehr {data.eventCount} Veranstaltungen! Lies mehr darüber auf der bundeswehrwatch.de" />
+    <meta name="description" content="Heute hat die Bundeswehr {data.eventCount} Veranstaltungen! Lies mehr darüber auf bundeswehrwatch.de" />
     <link rel="canonical" href="https://bundeswehrwatch.de/" />
 
     <!-- Favicon -->
@@ -23,7 +29,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://bundeswehrwatch.de/" />
     <meta property="og:title" content="bundeswehrwatch.de |  🪖🔎" />
-    <meta property="og:description" content="Heute hat die Bundeswehr {data.eventCount} Veranstaltungen! Lies mehr darüber auf der bundeswehrwatch.de" />
+    <meta property="og:description" content="Heute hat die Bundeswehr {data.eventCount} Veranstaltungen! Lies mehr darüber auf bundeswehrwatch.de" />
     <meta property="og:image" content="{Banner}" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -33,7 +39,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="https://bundeswehrwatch.de/" />
     <meta name="twitter:title" content="bundeswehrwatch.de |  🪖🔎" />
-    <meta name="twitter:description" content="Heute hat die Bundeswehr {data.eventCount} Veranstaltungen! Lies mehr darüber auf der bundeswehrwatch.de" />
+    <meta name="twitter:description" content="Heute hat die Bundeswehr {data.eventCount} Veranstaltungen! Lies mehr darüber auf bundeswehrwatch.de" />
     <meta name="twitter:image" content="{Banner}" />
 </svelte:head>
 
