@@ -7,8 +7,10 @@
     import {onMount} from "svelte";
     import {injectAnalytics} from "@vercel/analytics/sveltekit";
     import {dev} from "$app/env";
+    import {page} from "$app/state";
 
 
+    let origin = page.url.origin;
     let {children, data}: LayoutProps = $props();
 
     onMount(() => {
@@ -26,8 +28,8 @@
     <link rel="canonical" href="https://bundeswehrwatch.de/"/>
 
     <!-- Favicon -->
-    <link rel="icon" href="https://bundeswehrwatch.de{Logo}"/>
-    <link rel="apple-touch-icon" href="https://bundeswehrwatch.de{Logo}"/>
+    <link rel="icon" href="{origin}{Logo}"/>
+    <link rel="apple-touch-icon" href="{origin}{Logo}"/>
 
     <!-- Open Graph / Facebook / LinkedIn -->
     <meta property="og:type" content="website"/>
@@ -35,7 +37,7 @@
     <meta property="og:title" content="bundeswehrwatch.de |  🪖🔎"/>
     <meta property="og:description"
           content="Heute hat die Bundeswehr {data.eventCount} Veranstaltungen! Lies mehr darüber auf bundeswehrwatch.de"/>
-    <meta property="og:image" content="https://bundeswehrwatch.de{Banner}"/>
+    <meta property="og:image" content="{origin}{Banner}"/>
     <meta property="og:image:width" content="1200"/>
     <meta property="og:image:height" content="630"/>
     <meta property="og:site_name" content="Bundeswehrwatch"/>
@@ -46,7 +48,7 @@
     <meta name="twitter:title" content="bundeswehrwatch.de |  🪖🔎"/>
     <meta name="twitter:description"
           content="Heute hat die Bundeswehr {data.eventCount} Veranstaltungen! Lies mehr darüber auf bundeswehrwatch.de"/>
-    <meta name="twitter:image" content="https://bundeswehrwatch.de{Banner}"/>
+    <meta name="twitter:image" content="{origin}{Banner}"/>
 </svelte:head>
 
 <div class="min-h-[100vh] flex flex-col">

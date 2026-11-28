@@ -1,7 +1,7 @@
 import {MongoClient} from 'mongodb';
-import { env } from '$env/dynamic/private';
+import { MONGODB_URI } from '$app/env/private';
 
-export const client = new MongoClient("mongodb+srv://ma28:550eZZWHr9t68L@cluster0.te4ubvi.mongodb.net/");
+export const client = new MongoClient(MONGODB_URI);
 
 export async function connectToMongoDB() {
     try {
