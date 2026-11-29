@@ -96,10 +96,10 @@ export interface Truppenbesuch extends BaseEvent {
 
 export interface Oeffentlichkeitsarbeit extends BaseEvent {
     'Art der Veranstaltung': 'Öffentlichkeitsarbeit';
-    "Ort": string;
-    "Anlass": string;
-    "Art der Maßnahme": string;
-    "Örtlichkeit": string;
+    'Ort': string;
+    'Anlass': string;
+    'Art der Maßnahme': string;
+    'Örtlichkeit': string;
 }
 
 export type BundeswehrEvent =
