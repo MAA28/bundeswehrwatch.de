@@ -22,15 +22,6 @@ export interface Karriereberatung extends BaseEvent {
     'Infotruck': string;
 }
 
-export interface SeminarMitJugendoffizier extends BaseEvent {
-    'Art der Veranstaltung': 'Seminare mit Jugendoffizier';
-    'Durchführungsort': string;
-    'Art des Seminars': string;
-    'Teilnehmerkreis': string;
-    'Name der Schule': string;
-    'Klassenstufe(n)': string;
-}
-
 export interface Messeausstellung extends BaseEvent {
     'Art der Veranstaltung': 'Messeaustellungen';
     'Ort': string;
@@ -82,14 +73,36 @@ export interface Militaerritual extends BaseEvent {
     'Teilnehmende Einheiten/Dienststellen': string;
     'Örtlichkeit der Zeremonie': string;
 }
+export interface PolIs extends BaseEvent {
+    'Art der Veranstaltung': 'POL&IS';
+    'Schule bzw. Liegenschaft, in der die Simulation durchgeführt wird': string;
+}
+
+export interface SeminarMitJugendoffizieren extends BaseEvent {
+    'Art der Veranstaltung': 'Seminare mit Jugendoffizieren';
+    'Ort': string;
+    'Art des Seminars': string;
+    'Teilnehmerkreis': string;
+    'Name der Schule': string;
+    'Klassenstufe(n)': string;
+}
+
+export interface Truppenbesuch extends BaseEvent {
+    'Art der Veranstaltung': 'Truppenbesuche von Schulen';
+    'Besuchter Truppenteil': string;
+    'Name der Schule': string;
+    'Klassenstufe(n)': string;
+}
 
 export type BundeswehrEvent =
     | Karriereberatung
-    | SeminarMitJugendoffizier
     | Messeausstellung
     | Sportveranstaltung
     | JobcenterVortrag
     | KarriereTreff
     | VereinsVeranstaltung
     | MusikkorpsAuftritt
-    | Militaerritual;
+    | Militaerritual
+    | PolIs
+    | SeminarMitJugendoffizieren
+    | Truppenbesuch;

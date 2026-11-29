@@ -1,4 +1,4 @@
-import type {BundeswehrEvent} from '#lib/events/bundeswehrEvent.js';
+import type { BundeswehrEvent } from '#lib/events/bundeswehrEvent.js';
 
 type EventType = BundeswehrEvent['Art der Veranstaltung'];
 
@@ -13,9 +13,6 @@ export const typeFields: Record<EventType, string[]> = {
         'Durchführungsort Schulintern', 'Durchführungsort Schulextern',
         'Infomobil', 'Infotruck'
     ],
-    'Seminare mit Jugendoffizier': [
-        'Durchführungsort', 'Art des Seminars', 'Teilnehmerkreis', 'Name der Schule', 'Klassenstufe(n)'
-    ],
     'Messeaustellungen': ['Ort', 'Anlass', 'Infomobil', 'Infotruck'],
     'Sportveranstaltungen': ['Ort', 'Anlass', 'Infomobil', 'Infotruck'],
     'Vorträge in Jobcentern oder Berufsinformationszentren': ['Ort', 'Jobcenter', 'BIZ'],
@@ -27,6 +24,13 @@ export const typeFields: Record<EventType, string[]> = {
     'Auftritte von Musikkorps': ['Ort', 'Anlass', 'Örtlichkeit'],
     'Gelöbnisse, Zapfenstreiche oder andere Militärrituale': [
         'Ort', 'Art der Zeremonie', 'Anlass', 'Teilnehmende Einheiten/Dienststellen', 'Örtlichkeit der Zeremonie'
+    ],
+    'POL&IS': ['Schule bzw. Liegenschaft, in der die Simulation durchgeführt wird'],
+    'Seminare mit Jugendoffizieren': [
+        'Ort', 'Art des Seminars', 'Teilnehmerkreis', 'Name der Schule', 'Klassenstufe(n)'
+    ],
+    'Truppenbesuche von Schulen': [
+        'Besuchter Truppenteil', 'Name der Schule', 'Klassenstufe(n)'
     ]
 };
 
