@@ -13,7 +13,7 @@ export const typeFields: Record<EventType, string[]> = {
         'Durchführungsort Schulintern', 'Durchführungsort Schulextern',
         'Infomobil', 'Infotruck'
     ],
-    'Messeaustellungen': ['Ort', 'Anlass', 'Infomobil', 'Infotruck'],
+    'Messeausstellungen': ['Ort', 'Anlass', 'Infomobil', 'Infotruck'],
     'Sportveranstaltungen': ['Ort', 'Anlass', 'Infomobil', 'Infotruck'],
     'Vorträge in Jobcentern oder Berufsinformationszentren': ['Ort', 'Jobcenter', 'BIZ'],
     'KarriereTreffs': ['Ort', 'Anlass'],
@@ -31,6 +31,9 @@ export const typeFields: Record<EventType, string[]> = {
     ],
     'Truppenbesuche von Schulen': [
         'Besuchter Truppenteil', 'Name der Schule', 'Klassenstufe(n)'
+    ],
+    'Öffentlichkeitsarbeit': [
+        'Ort', 'Anlass', 'Art der Maßnahme', 'Örtlichkeit'
     ]
 };
 

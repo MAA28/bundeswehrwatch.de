@@ -22,8 +22,8 @@ export interface Karriereberatung extends BaseEvent {
     'Infotruck': string;
 }
 
-export interface Messeausstellung extends BaseEvent {
-    'Art der Veranstaltung': 'Messeaustellungen';
+export interface Messeausstellungen extends BaseEvent {
+    'Art der Veranstaltung': 'Messeausstellungen';
     'Ort': string;
     'Anlass': string;
     'Infomobil': string;
@@ -94,9 +94,17 @@ export interface Truppenbesuch extends BaseEvent {
     'Klassenstufe(n)': string;
 }
 
+export interface Oeffentlichkeitsarbeit extends BaseEvent {
+    'Art der Veranstaltung': 'Öffentlichkeitsarbeit';
+    "Ort": string;
+    "Anlass": string;
+    "Art der Maßnahme": string;
+    "Örtlichkeit": string;
+}
+
 export type BundeswehrEvent =
     | Karriereberatung
-    | Messeausstellung
+    | Messeausstellungen
     | Sportveranstaltung
     | JobcenterVortrag
     | KarriereTreff
@@ -105,4 +113,5 @@ export type BundeswehrEvent =
     | Militaerritual
     | PolIs
     | SeminarMitJugendoffizieren
-    | Truppenbesuch;
+    | Truppenbesuch
+    | Oeffentlichkeitsarbeit;

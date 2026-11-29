@@ -2,7 +2,7 @@ import type { BundeswehrEvent } from './bundeswehrEvent.ts';
 
 export const eventColors: Record<BundeswehrEvent['Art der Veranstaltung'], string> = {
     'Karriereberatungen': '#2563eb',
-    'Messeaustellungen': '#16a34a',
+    'Messeausstellungen': '#16a34a',
     'Sportveranstaltungen': '#f59e0b',
     'Vorträge in Jobcentern oder Berufsinformationszentren': '#9333ea',
     'KarriereTreffs': '#0891b2',
@@ -11,5 +11,6 @@ export const eventColors: Record<BundeswehrEvent['Art der Veranstaltung'], strin
     'Gelöbnisse, Zapfenstreiche oder andere Militärrituale': '#475569',
     'POL&IS': '#4f46e5',
     'Seminare mit Jugendoffizieren': '#ea580c',
-    'Truppenbesuche von Schulen': '#0d9488'
+    'Truppenbesuche von Schulen': '#0d9488',
+    'Öffentlichkeitsarbeit': '#92400e'
 };
