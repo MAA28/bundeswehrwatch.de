@@ -5,7 +5,7 @@
     import type {LayoutProps} from './$types';
     import Navbar from "#lib/components/navbar.svelte";
     import {onMount} from "svelte";
-    import {injectAnalytics} from "@vercel/analytics/sveltekit";
+    import {inject} from "@vercel/analytics";
     import {dev} from "$app/env";
     import {page} from "$app/state";
 
@@ -14,7 +14,7 @@
     let {children, data}: LayoutProps = $props();
 
     onMount(() => {
-            injectAnalytics({mode: dev ? 'development' : 'production'});
+            inject({mode: dev ? 'development' : 'production'});
         }
     );
 </script>
