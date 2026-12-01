@@ -1,6 +1,4 @@
-import {superValidate} from "sveltekit-superforms";
 import {z} from 'zod';
-import {zod4} from "sveltekit-superforms/adapters";
 
 export const schema = z.object({
     plz: z.string().regex(/^\d{5}$/, "Ungültige Postleitzahl"),

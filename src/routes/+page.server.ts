@@ -1,6 +1,5 @@
 import type {PageServerLoad} from './$types';
 import {getDb} from "#lib/server/db.ts";
-import {error} from "@sveltejs/kit";
 import type {BundeswehrEvent} from "#lib/events/bundeswehrEvent.ts";
 import {parseEvent} from "#lib/events/parser.ts";
 

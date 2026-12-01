@@ -1,8 +1,5 @@
 import type {PageServerLoad} from './$types';
-import {error} from "@sveltejs/kit";
 import {getDb} from "#lib/server/db.ts";
-import type {BundeswehrEvent} from "#lib/events/bundeswehrEvent.ts";
-import {parseEvent} from "#lib/events/parser.ts";
 
 export const load: PageServerLoad = async () => {
 

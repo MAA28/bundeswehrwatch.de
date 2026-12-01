@@ -1,6 +1,6 @@
 import {error} from '@sveltejs/kit';
 import type {Collection, Document} from 'mongodb';
-import {connectToMongoDB} from '#lib/server/db.ts'; // adjust to your path
+import {getDb} from "#lib/server/db.ts";
 
 const PAGE_SIZE = 50;
 const RADII = [0, 10, 25, 50, 100, 200]; // 0 = only this PLZ (prefix match)
@@ -75,11 +75,7 @@ export async function load({url}) {
         page: Math.max(1, Number(q.get('page')) || 1)
     };
 
-    const client = await connectToMongoDB();
-    if (!client) {
-        error(500, 'Failed to connect to MongoDB');
-    }
-    const db = client.db('bundeswehrwatch');
+    const db = await getDb();
     const events = db.collection('events');
     const plzCollection = db.collection('plz');
 
@@ -140,7 +136,7 @@ export async function load({url}) {
         : events
             .aggregate(pipeline)
             .toArray()
-            .then((docs) => docs[0]);
+            .then((docs: Document[]) => docs[0]);
 
     const [result, states, sources, types] = await Promise.all([
         resultPromise,

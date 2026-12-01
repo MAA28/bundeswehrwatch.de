@@ -1,4 +1,4 @@
-import type { BundeswehrEvent } from './bundeswehrEvent.ts';
+import type {BundeswehrEvent} from './bundeswehrEvent.ts';
 
 type EventType = BundeswehrEvent['Art der Veranstaltung'];
 
@@ -11,10 +11,10 @@ const specificKeys: Record<EventType, string[]> = {
         'Maßnahme im anderer Rahmen', 'Durchführungsort Schulintern',
         'Durchführungsort Schulextern', 'Schultyp', 'Infomobil', 'Infotruck'
     ],
-    'Seminare mit Jugendoffizier': [
+    'Seminare mit Jugendoffizieren': [
         'Durchführungsort', 'Art des Seminars', 'Teilnehmerkreis', 'Name der Schule', 'Klassenstufe(n)'
     ],
-    'Messeaustellungen': ['Ort', 'Anlass', 'Infomobil', 'Infotruck'],
+    'Messeausstellungen': ['Ort', 'Anlass', 'Infomobil', 'Infotruck'],
     'Sportveranstaltungen': ['Ort', 'Anlass', 'Infomobil', 'Infotruck'],
     'Vorträge in Jobcentern oder Berufsinformationszentren': ['Ort', 'Jobcenter', 'BIZ'],
     'KarriereTreffs': ['Ort', 'Anlass'],
@@ -26,7 +26,10 @@ const specificKeys: Record<EventType, string[]> = {
     'Gelöbnisse, Zapfenstreiche oder andere Militärrituale': [
         'Ort', 'Art der Zeremonie', 'Anlass',
         'Teilnehmende Einheiten/Dienststellen', 'Örtlichkeit der Zeremonie'
-    ]
+    ],
+    'POL&IS': ['Schule bzw. Liegenschaft, in der die Simulation durchgeführt wird'],
+    'Truppenbesuche von Schulen': ['Besuchter Truppenteil', 'Name der Schule', 'Klassenstufe(n)'],
+    'Öffentlichkeitsarbeit': ['Ort', 'Anlass', 'Art der Maßnahme', 'Örtlichkeit']
 };
 
 const eventTypes = Object.keys(specificKeys) as EventType[];
@@ -42,7 +45,7 @@ function hasKeys(obj: Record<string, unknown>, type: EventType): boolean {
 export function parseEvent(raw: unknown): BundeswehrEvent | null {
     if (typeof raw !== 'object' || raw === null) return null;
 
-    const obj: Record<string, unknown> = { ...(raw as Record<string, unknown>) };
+    const obj: Record<string, unknown> = {...(raw as Record<string, unknown>)};
 
     // Fix known typo in the source data (Sportveranstaltungen)
     if ('Zeitraum' in obj && !('Zeitraum von' in obj)) {
@@ -74,5 +77,5 @@ export function parseEvent(raw: unknown): BundeswehrEvent | null {
     // No match, or ambiguous (e.g. Messe vs. Sport have identical fields)
     if (best.length !== 1) return null;
 
-    return { ...obj, 'Art der Veranstaltung': best[0] } as unknown as BundeswehrEvent;
+    return {...obj, 'Art der Veranstaltung': best[0]} as unknown as BundeswehrEvent;
 }
