@@ -18,6 +18,18 @@ export const variables = defineEnvVars({
         public: false,
         schema: required("MONGODB_URI"),
     },
+    MONGODB_USER: {
+        public: false,
+        schema: required("MONGODB_USER"),
+    },
+    MONGODB_PASSWORD: {
+        public: false,
+        schema: required("MONGODB_PASSWORD"),
+    },
+    MONGODB_DB: {
+        public: false,
+        schema: required("MONGODB_DB"),
+    },
     MAIL_FROM: {
         public: false,
         schema: required("MAIL_FROM"),
