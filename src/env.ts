@@ -14,10 +14,6 @@ export const variables = defineEnvVars({
         public: false,
         schema: required("AUTH_PASSWORD"),
     },
-    MONGODB_URI: {
-        public: false,
-        schema: required("MONGODB_URI"),
-    },
     MONGODB_USER: {
         public: false,
         schema: required("MONGODB_USER"),
@@ -49,5 +45,9 @@ export const variables = defineEnvVars({
     SMTP_HOST: {
         public: false,
         schema: required("SMTP_HOST"),
+    },
+    EMAIL_VERIFICATION_LIFETIME: {
+        public: false,
+        schema: required("EMAIL_VERIFICATION_LIFETIME"),
     },
 });

@@ -59,9 +59,9 @@
             <span class="sm:text-3xl left-10 relative">heute voraussichtlich?</span>
         </h1>
         <p class="text-xs text-text-muted flex gap-1 items-center not-sm:flex-col">
-            <a href="https://bundeswehrwatch.de" class="font-sans font-extrabold">bundeswehrwatch.de</a>
+            <a href="https://bundeswehrwatch.de" class="font-sans font-extrabold hover:text-text">bundeswehrwatch.de</a>
             <span class="italic"> sponsered by </span>
-            <a href="https://www.schulstreikgegenwehrpflicht.de" class="font-sans font-extrabold">SCHULSTREIK GEGEN
+            <a href="https://www.schulstreikgegenwehrpflicht.de" class="font-sans font-extrabold hover:text-text">SCHULSTREIK GEGEN
                 WEHRPFLICHT</a>
         </p>
         <Navbar/>
@@ -81,7 +81,7 @@
             </div>
             <div>
                 <p>Kontaktiere uns unter</p>
-                <p><a href="mailto:info@bundeswehrwatch.de">info@bundeswehrwatch.de</a></p>
+                <p><a href="mailto:info@bundeswehrwatch.de" c>info@bundeswehrwatch.de</a></p>
                 <p><a href="/datenschutz">Datenschutzhinweise</a></p>
             </div>
         </div>

@@ -1,14 +1,43 @@
 import type {PageServerLoad} from './$types';
-import {error, redirect} from "@sveltejs/kit";
+import {error} from "@sveltejs/kit";
+import {getDb} from "#lib/server/db.ts";
+import {EMAIL_VERIFICATION_LIFETIME} from "$app/env/private";
 
-export const load: PageServerLoad = async ({params}, ) => {
+export const load: PageServerLoad = async ({params},) => {
     const verification_code = params.code;
 
-    // TODO: db look up
+    const db = await getDb();
 
-    if (false) {
-        error(400, 'Invalid verification attempt.');
+    const doc = await db.collection('verification codes').findOne(
+        {
+            verification_code,
+            $expr: {
+                $gte: [
+                    '$time',
+                    {
+                        $dateSubtract: {
+                            startDate: '$$NOW',
+                            unit: 'minute',
+                            amount: Number(EMAIL_VERIFICATION_LIFETIME)
+                        }
+                    }
+                ]
+            }
+        },
+        { projection: { _id: 0, email: 1 } }
+    );
+    console.log(doc);
+
+    const email = doc?.email;
+
+    if (!email) {
+        error(400, 'Invalid or expired code' );
     }
+
+    await db.collection('subscribers').updateOne(
+        { email },
+        { $set: { verified: true } }
+    );
 
     return {};
 };

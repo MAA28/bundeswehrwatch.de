@@ -1,19 +1,12 @@
 import {MongoClient} from 'mongodb';
-import {MONGODB_URI} from '$app/env/private';
+import {MONGODB_USER, MONGODB_PASSWORD, MONGODB_DB} from "$app/env/private";
 
-export const client = new MongoClient(MONGODB_URI);
+const client = new MongoClient(`mongodb+srv://${MONGODB_USER}:${MONGODB_PASSWORD}@cluster0.te4ubvi.mongodb.net/`);
 
-export async function connectToMongoDB() {
-    try {
-        await client.connect();
-        console.log("You successfully connected to MongoDB!");
-        return client;
-    } catch (err) {
-        console.dir(err);
-    }
-}
+// Reuse one connection promise (also survives HMR in dev)
+const globalForMongo = globalThis as unknown as { _mongo?: Promise<MongoClient> };
+const clientPromise = (globalForMongo._mongo ??= client.connect());
 
-// Call this only when your application terminates
-export async function disconnectFromMongoDB() {
-    await client.close();
+export async function getDb() {
+    return (await clientPromise).db(MONGODB_DB);
 }

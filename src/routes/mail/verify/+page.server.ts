@@ -2,6 +2,7 @@ import {redirect} from '@sveltejs/kit';
 import {MAIL_FROM} from '$app/env/private';
 import {transporter} from "#lib/server/mail.ts";
 import {hash, randomInt} from "node:crypto";
+import {getDb} from "#lib/server/db.ts";
 
 export const load = async ({cookies}) => {
     const email = cookies.get('pending_email');
@@ -12,7 +13,10 @@ export const load = async ({cookies}) => {
 
     const verification_code = hash("sha1", email) + randomInt(10000, 99999).toString();
     console.log(`Verification code: ${verification_code}`);
-    // TODO: Put the code in the db
+
+    const db = await getDb();
+
+    db.collection('verification codes').insertOne({email, verification_code, time: new Date()});
 
     await transporter.sendMail({
         from: MAIL_FROM,
