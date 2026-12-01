@@ -74,9 +74,9 @@ export const load: PageServerLoad = async () => {
             }
         }
     ]).toArray();
-    const current_events = raw_events.flatMap((e) => parseEvent(e) ?? []);
+    const current_events: BundeswehrEvent[] = raw_events.flatMap((e) => parseEvent(e) ?? []);
 
-    const events_per_day = db.collection("events").aggregate([
+    const events_per_day = await db.collection("events").aggregate([
         {
             '$set': {
                 '_start': {
