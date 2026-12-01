@@ -81,8 +81,8 @@
             </div>
             <div>
                 <p>Kontaktiere uns unter</p>
-                <a href="mailto:info@bundeswehrwatch.de">info@bundeswehrwatch.de</a>
-                <a href="/datenschutz">Datenschutzhinweise</a>
+                <p><a href="mailto:info@bundeswehrwatch.de">info@bundeswehrwatch.de</a></p>
+                <p><a href="/datenschutz">Datenschutzhinweise</a></p>
             </div>
         </div>
     </footer>
