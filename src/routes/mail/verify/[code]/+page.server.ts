@@ -6,7 +6,7 @@ export const load: PageServerLoad = async ({params}, ) => {
 
     // TODO: db look up
 
-    if (true) {
+    if (false) {
         error(400, 'Invalid verification attempt.');
     }
 

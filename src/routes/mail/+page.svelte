@@ -73,6 +73,16 @@
                         type="checkbox"
                         name="local_acitivity_newsletter"
                         class="mt-0.5 size-4 shrink-0 accent-brand-600"
+                        bind:checked={$form.local_event_newsletter}
+                />
+                <span>Werde über Bundeswehrveranstaltungen, die deine Region betreffen informiert.</span>
+            </label>
+
+            <label class={check}>
+                <input
+                        type="checkbox"
+                        name="local_acitivity_newsletter"
+                        class="mt-0.5 size-4 shrink-0 accent-brand-600"
                         bind:checked={$form.local_acitivity_newsletter}
                 />
                 <span>Werde über lokale Aktivitäten der Friedensbewegung in deiner Region informiert.</span>

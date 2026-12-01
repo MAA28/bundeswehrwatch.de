@@ -1,9 +1,9 @@
-import { redirect } from '@sveltejs/kit';
+import {redirect} from '@sveltejs/kit';
 import {MAIL_FROM} from '$app/env/private';
 import {transporter} from "#lib/server/mail.ts";
 import {hash, randomInt} from "node:crypto";
 
-export const load = async ({ cookies }) => {
+export const load = async ({cookies}) => {
     const email = cookies.get('pending_email');
 
     if (!email) {
@@ -20,8 +20,7 @@ export const load = async ({ cookies }) => {
         subject: "Verifiziere dich als Bundeswehrwatcher!",
         html: `<h2>Verifiziere dich als Bundeswehrwatcher!</h2>
         <a href="bundeswehrwatch.de/mail/verify/${verification_code}">Link</a>`,
-        headers: {
-        }
+        headers: {}
     });
-    return { email };
+    return {email};
 };
