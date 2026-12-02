@@ -68,5 +68,49 @@
       }
     },
     "isImported": false
+  },
+  {
+    "id": "TASK_6",
+    "priority": "LOW",
+    "tags": [],
+    "title": "Post creation",
+    "description": "Create daily posts that show the events and post them to insta gram",
+    "status": "TODO",
+    "date": {
+      "date": {
+        "year": 2026,
+        "month": 12,
+        "day": 2
+      },
+      "time": {
+        "hour": 12,
+        "minute": 14,
+        "second": 6,
+        "nano": 564952487
+      }
+    },
+    "isImported": false
+  },
+  {
+    "id": "TASK_10",
+    "priority": "MEDIUM",
+    "tags": [],
+    "title": "Regularly delete unverified emails",
+    "description": "",
+    "status": "TODO",
+    "date": {
+      "date": {
+        "year": 2026,
+        "month": 12,
+        "day": 2
+      },
+      "time": {
+        "hour": 12,
+        "minute": 14,
+        "second": 30,
+        "nano": 688003216
+      }
+    },
+    "isImported": false
   }
 ]
