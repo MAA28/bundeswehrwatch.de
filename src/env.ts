@@ -54,4 +54,8 @@ export const variables = defineEnvVars({
         public: false,
         schema: required("API_KEY"),
     },
+    CRON_SECRET: {
+        public: false,
+        schema: required("CRON_SECRET"),
+    },
 });
