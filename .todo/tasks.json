@@ -97,7 +97,7 @@
     "tags": [],
     "title": "Regularly delete unverified emails",
     "description": "",
-    "status": "TODO",
+    "status": "DONE",
     "date": {
       "date": {
         "year": 2026,
@@ -109,6 +109,19 @@
         "minute": 14,
         "second": 30,
         "nano": 688003216
+      }
+    },
+    "finishDate": {
+      "date": {
+        "year": 2026,
+        "month": 12,
+        "day": 2
+      },
+      "time": {
+        "hour": 21,
+        "minute": 29,
+        "second": 45,
+        "nano": 505405444
       }
     },
     "isImported": false
