@@ -20,6 +20,8 @@ export const actions = {
 
         const { email, plz, radius, local_event_newsletter, local_activity_newsletter, global_activity_newsletter } = form.data;
 
+        console.debug(`Adding unverified email: ${email}`);
+
         const db = await getDb();
 
         await db.collection('subscribers').updateOne(

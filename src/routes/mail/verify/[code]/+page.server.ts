@@ -26,11 +26,11 @@ export const load: PageServerLoad = async ({params},) => {
         },
         { projection: { _id: 0, email: 1 } }
     );
-    console.log(doc);
 
     const email = doc?.email;
 
     if (!email) {
+        console.error('Could not find email');
         error(400, 'Invalid or expired code' );
     }
 
@@ -38,6 +38,8 @@ export const load: PageServerLoad = async ({params},) => {
         { email },
         { $set: { verified: true } }
     );
+
+    console.log(`Verified email: ${email}`);
 
     return {};
 };

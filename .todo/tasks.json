@@ -112,5 +112,27 @@
       }
     },
     "isImported": false
+  },
+  {
+    "id": "TASK_19",
+    "priority": "LOW",
+    "tags": [],
+    "title": "add \"see in db\" link in popup on map",
+    "description": "",
+    "status": "TODO",
+    "date": {
+      "date": {
+        "year": 2026,
+        "month": 12,
+        "day": 2
+      },
+      "time": {
+        "hour": 13,
+        "minute": 2,
+        "second": 40,
+        "nano": 180665037
+      }
+    },
+    "isImported": false
   }
 ]
