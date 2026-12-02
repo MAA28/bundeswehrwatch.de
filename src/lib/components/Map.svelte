@@ -91,8 +91,8 @@
     });
 </script>
 
-<div class="relative gap-1 flex flex-col md:grid grid-cols-7">
-    <div class="h-[500px] w-full col-span-5 overflow-hidden rounded shadow" bind:this={mapElement}></div>
+<div class="relative gap-1 flex flex-col md:grid md:grid-cols-7">
+    <div class="h-[500px] w-full md:h-auto col-span-5 overflow-hidden rounded shadow" bind:this={mapElement}></div>
 
     <div class="bg-surface rounded w-full col-span-2 p-3 shadow">
         <strong>Legende</strong>
