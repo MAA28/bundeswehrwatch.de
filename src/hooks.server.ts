@@ -20,7 +20,7 @@ export const apiAuthHandle: Handle = async ({event, resolve}) => {
 
 export const developmentAuthHandle: Handle = async ({event, resolve}) => {
     if (!event.url.pathname.startsWith('/api/')) {
-        console.log("[ AUTH HANDLE ]")
+        console.log("[ DEV AUTH HANDLE ]")
         const auth = event.request.headers.get('authorization');
         const expected = 'Basic ' + btoa(`${AUTH_USER}:${AUTH_PASSWORD}`);
 
@@ -30,6 +30,8 @@ export const developmentAuthHandle: Handle = async ({event, resolve}) => {
                 headers: {'WWW-Authenticate': 'Basic realm="Geschützt"'}
             });
         }
+    } else {
+        console.log("[ SKIPPED DEV AUTH HANDLE ]")
     }
 
     return resolve(event);
