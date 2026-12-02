@@ -50,8 +50,8 @@ export const variables = defineEnvVars({
         public: false,
         schema: required("EMAIL_VERIFICATION_LIFETIME"),
     },
-    API_SECRET: {
+    API_KEY: {
         public: false,
-        schema: required("API_SECRET"),
+        schema: required("API_KEY"),
     },
 });

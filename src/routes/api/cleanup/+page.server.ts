@@ -1,13 +1,8 @@
-import type {PageServerLoad} from './$types';
-import {API_SECRET, EMAIL_VERIFICATION_LIFETIME} from "$app/env/private";
+import {EMAIL_VERIFICATION_LIFETIME} from "$app/env/private";
 import {error, redirect} from "@sveltejs/kit";
 import {getDb} from "#lib/server/db.ts";
 
-export const load: PageServerLoad = async ({params}) => {
-    if (params.api_secret != API_SECRET) {
-        error(400, 'Invalid api secret');
-    }
-
+export const load  = async () => {
     const db = await getDb();
 
     const cutoff = new Date(Date.now() - Number(EMAIL_VERIFICATION_LIFETIME) * 60 * 1000);

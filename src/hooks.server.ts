@@ -1,8 +1,24 @@
-import type { Handle } from '@sveltejs/kit/hooks';
-import { AUTH_USER, AUTH_PASSWORD } from "$app/env/private";
+import {type Handle, sequence} from '@sveltejs/kit/hooks';
+import {AUTH_USER, AUTH_PASSWORD, API_KEY} from "$app/env/private";
+import {timingSafeEqual} from 'node:crypto';
+
+function safeEqual(a: string, b: string) {
+    const ba = Buffer.from(a), bb = Buffer.from(b);
+    return ba.length === bb.length && timingSafeEqual(ba, bb);
+}
 
 
-export const handle: Handle = async ({ event, resolve }) => {
+export const apiAuthHandle: Handle = async ({event, resolve}) => {
+    if (event.url.pathname.startsWith('/api/')) {
+        const auth = event.request.headers.get('authorization') ?? '';
+        const valid = API_KEY && safeEqual(auth, `Bearer ${API_KEY}`);
+
+        if (!valid) return new Response('Unauthorized', {status: 401});
+    }
+    return resolve(event);
+};
+
+export const developmentAuthHandle: Handle = async ({event, resolve}) => {
     console.log("[ AUTH HANDLE ]")
     const auth = event.request.headers.get('authorization');
     const expected = 'Basic ' + btoa(`${AUTH_USER}:${AUTH_PASSWORD}`);
@@ -10,9 +26,11 @@ export const handle: Handle = async ({ event, resolve }) => {
     if (auth !== expected) {
         return new Response('Authentication required', {
             status: 401,
-            headers: { 'WWW-Authenticate': 'Basic realm="Geschützt"' }
+            headers: {'WWW-Authenticate': 'Basic realm="Geschützt"'}
         });
     }
 
     return resolve(event);
 };
+
+export const handle = sequence(developmentAuthHandle, apiAuthHandle);
