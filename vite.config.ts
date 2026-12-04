@@ -1,7 +1,8 @@
 import tailwindcss from '@tailwindcss/vite';
 import adapter from '@sveltejs/adapter-auto';
-import { sveltekit } from '@sveltejs/kit/vite';
-import { defineConfig } from 'vite';
+import {sveltekit} from '@sveltejs/kit/vite';
+import {defineConfig} from 'vite';
+import {fileURLToPath} from "node:url";
 
 export default defineConfig({
     plugins: [
@@ -9,7 +10,7 @@ export default defineConfig({
         sveltekit({
             compilerOptions: {
                 // Force runes mode for the project, except for libraries. Can be removed in svelte 6.
-                runes: ({ filename }) =>
+                runes: ({filename}) =>
                     filename.split(/[/\\]/).includes('node_modules') ? undefined : true
             },
 
@@ -19,6 +20,11 @@ export default defineConfig({
             adapter: adapter()
         })
     ],
-    ssr: { noExternal: [/^sveltekit-superforms$/] },
-    optimizeDeps: { exclude: ["sveltekit-superforms"] }
+    resolve: {
+        alias: {
+            '#routes': fileURLToPath(new URL('./src/routes', import.meta.url))
+        }
+    },
+    ssr: {noExternal: [/^sveltekit-superforms$/, '@better-svelte-email/components']},
+    optimizeDeps: {exclude: ["sveltekit-superforms"]}
 });

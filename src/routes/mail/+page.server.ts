@@ -1,6 +1,6 @@
 import {superValidate} from 'sveltekit-superforms';
 import {zod4} from 'sveltekit-superforms/adapters';
-import {fail, redirect} from '@sveltejs/kit';
+import {error, fail, redirect} from '@sveltejs/kit';
 import {schema} from './schema.ts';
 import {getDb} from "#lib/server/db.ts";
 
@@ -24,9 +24,26 @@ export const actions = {
 
         const db = await getDb();
 
+        const plzEntry = await db.collection('plz').findOne({ plz: Number(plz)});
+
+        if (!plzEntry) {
+            error(400, 'Unbekannte Postleitzahl' );
+        }
+
         await db.collection('subscribers').updateOne(
             { email },
-            { $set: { plz, radius, local_event_newsletter, local_activity_newsletter, global_activity_newsletter,   verified: false } },
+            {
+                $set: {
+                    plz,
+                    lat: plzEntry.lat,
+                    lng: plzEntry.lng,
+                    radius,
+                    local_event_newsletter,
+                    local_activity_newsletter,
+                    global_activity_newsletter
+                },
+                $setOnInsert: { verified: false }
+            },
             { upsert: true }
         );
 

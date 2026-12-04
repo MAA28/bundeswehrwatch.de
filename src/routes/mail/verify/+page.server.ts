@@ -1,8 +1,15 @@
 import {redirect} from '@sveltejs/kit';
-import {MAIL_FROM} from '$app/env/private';
+import {MAIL_FROM, RESEND_API_KEY} from '$app/env/private';
 import {transporter} from "#lib/server/mail.ts";
 import {hash, randomInt} from "node:crypto";
 import {getDb} from "#lib/server/db.ts";
+import {Renderer} from "@better-svelte-email/server";
+import {Resend} from "resend";
+import Verification from "#lib/emails/verification.svelte"
+import layoutStyles from '#routes/layout.css?raw';
+
+const { render } = new Renderer({ customCSS: layoutStyles });
+const resend = new Resend(RESEND_API_KEY);
 
 export const load = async ({cookies, url}) => {
     const email = cookies.get('pending_email');
@@ -20,13 +27,13 @@ export const load = async ({cookies, url}) => {
 
     db.collection('verification codes').insertOne({email, verification_code, time: new Date()});
 
-    await transporter.sendMail({
-        from: MAIL_FROM,
+    const html = await render(Verification, { props: { verification_url } });
+    await resend.emails.send({
+        from: 'onboarding@bundeswehrwatch.de',
         to: email,
-        subject: "Verifiziere dich als Bundeswehrwatcher!",
-        html: `<h2>Verifiziere dich als Bundeswehrwatcher!</h2>
-        <a href="${verification_url}">Link</a>`,
-        headers: {}
+        subject: 'Verifiziere dich als Bundeswehrwatcher!',
+        html
     });
+
     return {email};
 };

@@ -65,7 +65,6 @@
         settings_url: string;
         unsubscribe_url: string;
     } = $props();
-
     const count = $derived(events.length);
     const label = $derived(count === 1 ? 'Bundeswehrveranstaltung' : 'Bundeswehrveranstaltungen');
 

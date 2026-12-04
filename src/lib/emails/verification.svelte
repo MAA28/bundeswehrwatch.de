@@ -8,7 +8,6 @@
         Section,
         Text,
         Button,
-        Row
     } from '@better-svelte-email/components';
     import Impressum from '#lib/components/impressum.svelte';
 

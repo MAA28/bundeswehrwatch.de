@@ -132,7 +132,7 @@
     "tags": [],
     "title": "add \"see in db\" link in popup on map",
     "description": "",
-    "status": "TODO",
+    "status": "DONE",
     "date": {
       "date": {
         "year": 2026,
@@ -144,6 +144,41 @@
         "minute": 2,
         "second": 40,
         "nano": 180665037
+      }
+    },
+    "finishDate": {
+      "date": {
+        "year": 2026,
+        "month": 12,
+        "day": 4
+      },
+      "time": {
+        "hour": 12,
+        "minute": 19,
+        "second": 46,
+        "nano": 851924017
+      }
+    },
+    "isImported": false
+  },
+  {
+    "id": "TASK_25",
+    "priority": "LOW",
+    "tags": [],
+    "title": "fix footer of digest",
+    "description": "",
+    "status": "TODO",
+    "date": {
+      "date": {
+        "year": 2026,
+        "month": 12,
+        "day": 4
+      },
+      "time": {
+        "hour": 12,
+        "minute": 19,
+        "second": 36,
+        "nano": 674586487
       }
     },
     "isImported": false
