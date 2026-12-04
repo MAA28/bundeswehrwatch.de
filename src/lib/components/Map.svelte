@@ -6,6 +6,7 @@
     import 'maplibre-gl/dist/maplibre-gl.css';
     import {eventColors} from "#lib/events/eventColors.ts";
     import type {BundeswehrEvent} from "#lib/events/bundeswehrEvent.js";
+    import {eventToLink} from "#lib/events/eventToLink.ts";
 
     let {events}: { events: BundeswehrEvent[] } = $props();
 
@@ -65,7 +66,10 @@
                         const type = bundeswehrEvent['Art der Veranstaltung'];
                         const color = eventColors[type];
 
-                        const popup = new maplibre.Popup({offset: 25}).setText(`${type} in ${bundeswehrEvent['Ort']}`);
+                        const popup = new maplibre.Popup({offset: 25}).setHTML(`
+                            <p>${type} in ${bundeswehrEvent['Ort']}</p>
+                            <p><a href="${eventToLink(bundeswehrEvent)}" class="text-accent underline hover:text-accent-hover">Mehr Infos in der Datenbank</a></p>
+                        `);
 
                         const marker = new maplibre.Marker({color})
                             .setLngLat([bundeswehrEvent.lng, bundeswehrEvent.lat] as [number, number])
