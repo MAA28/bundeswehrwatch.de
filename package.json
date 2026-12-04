@@ -18,6 +18,8 @@
 		"format": "prettier --write ."
 	},
 	"dependencies": {
+		"@better-svelte-email/components": "^2.4.0",
+		"@better-svelte-email/server": "^2.4.0",
 		"@fontsource-variable/open-sans": "^5.3.0",
 		"@fontsource/open-sauce-sans": "^5.3.0",
 		"@types/nodemailer": "^8.0.2",
@@ -27,12 +29,14 @@
 		"maplibre-gl": "^6.17.0",
 		"mongodb": "^7.8.0",
 		"nodemailer": "^10.6.1",
+		"resend": "^6.41.0",
 		"sveltekit-superforms": "^3.1.0",
 		"typebox": "^1.4.7",
 		"vercel": "^67.0.0",
 		"zod": "^4.6.7"
 	},
 	"devDependencies": {
+		"@better-svelte-email/cli": "^2.4.0",
 		"@eslint/js": "^10.0.1",
 		"@sveltejs/adapter-auto": "^8.0.0",
 		"@sveltejs/kit": "^3.4.1",
