@@ -48,6 +48,7 @@ export const load: PageServerLoad = async ({ params, url }) => {
                 ],
             },
         })
+        .sort({ "Zeitraum von": 1 })
         .toArray();
 
     const events = candidates.map(
