@@ -19,8 +19,8 @@ function sorted(values: unknown[]): string[] {
         .sort((a, b) => a.localeCompare(b, 'de'));
 }
 
-async function findCenter(plz: string, events: Collection, plzCollection: Collection): Promise<Center | null> {
-    const hit = await plzCollection.findOne({plz});
+async function findCenter(plz: Number, events: Collection, plzCollection: Collection): Promise<Center | null> {
+    const hit = await plzCollection.findOne({plz: Number(plz)});
     if (hit) return {lat: Number(hit.lat), lng: Number(hit.lng)};
 
     // Fallback: coordinates of any event with exactly this PLZ
