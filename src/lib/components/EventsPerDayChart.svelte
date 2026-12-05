@@ -155,7 +155,7 @@
 
     <ul class="mt-3 flex flex-wrap gap-1">
         {#each types as type (type)}
-            <li class="bg-surface-raised text-xs shadow p-2 rounded flex items-center gap-1.5">
+            <li class="bg-surface-raised text-xs shadow p-2 flex items-center gap-1.5">
                 <span class="inline-block size-3 rounded-full" style="background: {colorOf(type)}"></span>
                 {type}
             </li>

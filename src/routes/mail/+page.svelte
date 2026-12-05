@@ -9,7 +9,7 @@
         validators: zod4Client(schema)
     });
 
-    const field = 'bg-surface-raised rounded shadow p-2 text-sm w-full';
+    const field = 'bg-surface-raised shadow p-2 text-sm w-full';
     const label = 'flex flex-col gap-1 text-xs font-semibold';
     const check = 'flex items-start gap-2 text-xs cursor-pointer';
     const errorText = 'text-xs text-red-600';
@@ -106,12 +106,15 @@
             <label class={check}>
                 <input type="checkbox" name="consent" class="mt-0.5 size-4 shrink-0 accent-brand-600" bind:checked={$form.consent} />
                 <span>Ich erkläre mich mit den <a href="/mail/terms-and-conditions" class="underline text-accent hover:text-accent-hover">AGBs</a> einverstanden.</span>
+
             </label>
+
+            {#if $errors.consent}<span class={errorText}>{$errors.consent}</span>{/if}
         </fieldset>
 
         <div class="md:col-span-2">
             <button
-                    class="cursor-pointer rounded bg-brand-700 px-3 py-2 text-sm font-semibold text-on-accent shadow transition-colors hover:bg-brand-800 disabled:opacity-60"
+                    class="cursor-pointer w-full rounded-full bg-brand-700 px-3 py-2 text-sm font-semibold text-on-accent shadow transition-colors hover:bg-brand-800 disabled:opacity-60"
                     disabled={$submitting}
             >
                 Kostenfrei abonnieren!

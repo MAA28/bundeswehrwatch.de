@@ -106,7 +106,7 @@
                 <li>
                     <button
                             type="button"
-                            class="bg-surface-raised text-xs shadow p-2 rounded flex items-center gap-1.5 cursor-pointer transition-opacity md:w-full"
+                            class="bg-surface-raised text-xs shadow p-2 flex items-center gap-1.5 cursor-pointer transition-opacity md:w-full"
                             class:opacity-40={hidden}
                             class:line-through={hidden}
                             aria-pressed={!hidden}

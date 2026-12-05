@@ -41,7 +41,7 @@
     const hasFilters = $derived(page.url.searchParams.size > 0);
     const loading = $derived(navigating.to !== null);
 
-    const field = 'bg-surface-raised rounded shadow p-2 text-sm w-full';
+    const field = 'bg-surface-raised shadow p-2 text-sm w-full';
     const label = 'flex flex-col gap-1 text-xs font-semibold';
 </script>
 
@@ -154,7 +154,7 @@
                     <li class="min-w-0 max-w-full">
                         <button
                                 type="button"
-                                class="bg-surface-raised text-xs shadow p-2 rounded flex items-center gap-1.5 cursor-pointer transition-opacity max-w-full"
+                                class="bg-surface-raised text-xs shadow p-2 flex items-center gap-1.5 cursor-pointer transition-opacity max-w-full"
                                 class:opacity-40={filters.types.length > 0 && !selected}
                                 aria-pressed={selected}
                                 title={type}
