@@ -49,7 +49,6 @@ export const load: PageServerLoad = async ({ params, url }) => {
             },
         })
         .toArray();
-    console.log(candidates)
 
     const events = candidates.map(
         (e) => {
