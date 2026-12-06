@@ -57,6 +57,7 @@
 		radius,
 		sent_date = '04.12.2025',
 		settings_url = 'https://example.com/einstellungen',
+		db_url = 'https://example.com/db',
 		unsubscribe_url = 'https://example.com/abmelden'
 	}: {
 		events: DigestEvent[];
@@ -256,10 +257,10 @@
 			<!-- Button -->
 			<Section class="px-6 pt-2 pb-7 text-center">
 				<Button
-					href="https://bundeswehrwatch.de"
+					href={db_url}
 					class="rounded-md bg-[#B83A20] px-6 py-3 text-[15px] font-bold text-[#FAF7F1] no-underline"
 				>
-					Alle Veranstaltungen auf der Karte
+					Alle Veranstaltungen in der Datenbank 
 				</Button>
 			</Section>
 

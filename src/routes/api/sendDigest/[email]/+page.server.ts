@@ -66,6 +66,8 @@ export const load: PageServerLoad = async ({ params, url }) => {
         return { email, sent: false, reason: 'no_events' };
     }
 
+    const db_url = `${url.origin}/db?region=plz&plz=${user.plz}&radius=${user.radius}&from=${now.toISOString().slice(0, 10)}`
+
     /* email sending logic */
     const html = await render(Digest, {
         props: {
@@ -73,7 +75,8 @@ export const load: PageServerLoad = async ({ params, url }) => {
             plz: user.plz.toString(),
             radius: Number(user.radius),
             sent_date: new Date().toDateString(),
-            events_url: `${url.origin}/events`
+            events_url: `${url.origin}/events`,
+            db_url: db_url
         }
     });
 
